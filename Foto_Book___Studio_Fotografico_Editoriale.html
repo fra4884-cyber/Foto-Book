@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foto Book — Galleria &amp; Studio Fotografico Editoriale</title>
+
+  <!-- Tipografia editoriale: Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF9F6',
+            paper: '#FFFFFF',
+            gallery: '#F3F1EC',
+            ink: '#18181B',
+            muted: '#52525B',
+            subtle: '#71717A',
+            line: '#E4E4E7',
+            bronze: '#8C5A2B',
+            'bronze-dark': '#6E451F',
+            'bronze-soft': '#F5EFE8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            gallery: '0 10px 35px -12px rgba(24, 24, 27, 0.08), 0 2px 8px -2px rgba(24, 24, 27, 0.04)',
+            sheet: '0 22px 50px -18px rgba(24, 24, 27, 0.16), 0 4px 14px -4px rgba(24, 24, 27, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Stili editoriali personalizzati per transizioni morbide e galleria */
+    html, body {
+      background-color: #FAF9F6;
+      color: #18181B;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Sfumature delicate per scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+
+    /* Animazione morbida di ingresso pagina / tavola nello sfogliatore */
+    @keyframes plateReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.992);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .plate-animate {
+      animation: plateReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Evidenziazione zona di rilascio file */
+    .dropzone-active {
+      border-color: #8C5A2B !important;
+      background-color: #F5EFE8 !important;
+      transform: scale(0.996);
+    }
+
+    /* Preservazione massima nitidezza originale senza sfocature artificiali */
+    .hi-res-image {
+      image-rendering: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink selection:bg-bronze/15 selection:text-bronze-dark">
+
+  <!-- Barra superiore editoriale -->
+  <header class="sticky top-0 z-30 bg-ivory/92 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Marchio & Titolo Applicazione -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="brandHomeBtn"
+          type="button"
+          class="group flex items-center gap-3 text-left focus:outline-none rounded-xl py-1"
+          title="Torna alla panoramica dei Foto Book"
+        >
+          <span class="w-9 h-9 rounded-xl bg-ink text-ivory flex items-center justify-center shadow-sm group-hover:bg-bronze transition-colors shrink-0">
+            <!-- Icona apertura editoriale / obiettivo -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6s3-2 7-2 7 2 7 2v14s-3-2-7-2-7 2-7 2V6z"></path>
+              <path d="M16 6s3-2 5-2v14s-2-1-5 0"></path>
+              <circle cx="9" cy="11" r="2.2"></circle>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-none">
+                Foto Book
+              </span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-bronze-soft text-bronze border border-bronze/20">
+                Archivio HD Senza Compressione
+              </span>
+            </div>
+            <p class="text-[11px] text-subtle hidden sm:block truncate mt-0.5">
+              Studio editoriale per libri fotografici sfogliabili alla massima definizione
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Stato persistenza & Azione principale -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div
+          id="persistenceBadge"
+          class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-muted"
+          title="Tutti i Foto Book e i file originali sono salvati localmente nel browser tramite IndexedDB"
+        >
+          <span id="persistenceDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="persistenceText">Archivio locale attivo</span>
+        </div>
+
+        <button
+          id="openCreateBookBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-bronze hover:bg-bronze-dark active:scale-[0.99] text-white text-xs sm:text-sm font-medium transition-all shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Crea Foto Book</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notifica / Toast non bloccante -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    aria-live="polite"
+  ></div>
+
+  <!-- Contenuto principale -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- SEZIONE 1: Selettore e Collezione dei Foto Book -->
+    <section aria-labelledby="booksSectionHeading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-line pb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-bronze font-semibold">
+            Collezione Personale
+          </p>
+          <h1 id="booksSectionHeading" class="font-editorial text-2xl sm:text-4xl font-semibold text-ink tracking-tight mt-0.5">
+            I Tuoi Foto Book
+          </h1>
+        </div>
+        <div class="flex items-center flex-wrap gap-2 text-xs text-muted">
+          <span id="booksSummaryCount" class="px-2.5 py-1 rounded-lg bg-paper border border-line font-medium">
+            0 volumi
+          </span>
+          <span id="storageEstimateBadge" class="px-2.5 py-1 rounded-lg bg-paper border border-line font-mono text-[11px]">
+            Spazio: calcolo...
+          </span>
+        </div>
+      </div>
+
+      <!-- Griglia schede Foto Book -->
+      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SEZIONE 2: Spazio di Lavoro del Foto Book Selezionato -->
+    <section id="activeBookWorkspace" class="hidden space-y-8 pt-2">
+      <!-- Intestazione del volume attivo -->
+      <div class="bg-paper rounded-2xl border border-line p-5 sm:p-7 shadow-gallery">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-bronze font-semibold">
+                Volume Selezionato
+              </span>
+              <span id="activeBookMetaBadge" class="text-xs text-subtle"></span>
+            </div>
+            <h2 id="activeBookTitle" class="font-editorial text-2xl sm:text-4xl font-semibold text-ink tracking-tight break-words">
+              —
+            </h2>
+            <p id="activeBookSubtitle" class="text-sm text-muted max-w-2xl leading-relaxed"></p>
+          </div>
+
+          <!-- Azioni sul volume selezionato -->
+          <div class="flex items-center flex-wrap gap-2.5 shrink-0">
+            <button
+              id="openViewerBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed text-ivory text-xs sm:text-sm font-medium transition-all shadow-sm cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6s3-2 7-2 7 2 7 2v14s-3-2-7-2-7 2-7 2V6z"></path>
+                <path d="M16 6s3-2 5-2v14s-2-1-5 0"></path>
+              </svg>
+              <span>Modalità Sfogliabile</span>
+            </button>
+
+            <button
+              id="editActiveBookBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-ivory hover:bg-gallery border border-line text-ink text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              title="Modifica nome, luogo, anno o descrizione del Foto Book"
+            >
+              <svg class="w-4 h-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              <span>Rinomina / Dettagli</span>
+            </button>
+
+            <button
+              id="deleteActiveBookBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-ivory hover:bg-red-50 border border-line hover:border-red-200 text-muted hover:text-red-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              title="Elimina questo Foto Book"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span class="hidden sm:inline">Elimina</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caricamento ad Alta Definizione Multi-Formato -->
+      <div class="bg-paper rounded-2xl border border-line p-5 sm:p-7 shadow-gallery space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+              Carica Fotografie alla Massima Definizione
+            </h3>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              I file vengono conservati integri in formato originale (senza ridimensionamento né ricompressione) per restare sempre sfogliabili in alta risoluzione.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium self-start md:self-auto">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Zero Ridimensionamento Canvas
+          </span>
+        </div>
+
+        <!-- Area Drag & Drop + Selezione File -->
+        <div
+          id="dropZone"
+          tabindex="0"
+          role="button"
+          aria-label="Trascina qui le fotografie o clicca per selezionarle dal dispositivo"
+          class="relative rounded-2xl border-2 border-dashed border-zinc-300 hover:border-bronze bg-ivory/70 transition-all p-6 sm:p-10 text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-bronze/40"
+        >
+          <input
+            id="photoFileInput"
+            type="file"
+            multiple
+            accept="image/jpeg,image/jpg,image/png,image/webp,image/gif,image/avif,image/bmp,image/svg+xml,image/heic,image/heif,image/tiff,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp,.svg,.heic,.heif,.tif,.tiff"
+            class="sr-only"
+          />
+
+          <div class="max-w-lg mx-auto space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-paper border border-line text-bronze flex items-center justify-center mx-auto shadow-sm">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+
+            <div>
+              <p class="text-sm sm:text-base font-semibold text-ink">
+                Trascina qui le tue fotografie oppure <span class="text-bronze underline underline-offset-4">sfoglia dal dispositivo</span>
+              </p>
+              <p class="text-xs text-muted mt-1">
+                Puoi selezionare più immagini contemporaneamente e assegnare a ciascuna un nome personalizzato.
+              </p>
+            </div>
+
+            <!-- Formati supportati -->
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">JPG / JPEG</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">PNG</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">WEBP</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">AVIF</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">GIF</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">SVG</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-ink">BMP</span>
+              <span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-muted" title="Supportato se decodificato nativamente dal browser o visualizzato come scheda file">HEIC / TIFF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra stato caricamento in corso -->
+        <div id="uploadProgressBox" class="hidden rounded-xl bg-ivory border border-line p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-ink">
+            <span id="uploadProgressLabel">Importazione fotografie alla massima risoluzione...</span>
+            <span id="uploadProgressPercent" class="font-mono text-bronze">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+            <div id="uploadProgressBar" class="h-full bg-bronze transition-all duration-200 w-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elenco Fotografie del Foto Book con Nome, Didascalia, Risoluzione e Riordino -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-3">
+          <div>
+            <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+              Tavole del Foto Book
+            </h3>
+            <p class="text-xs sm:text-sm text-muted">
+              Assegna un nome a ogni foto, aggiungi una nota editoriale, riordina le tavole o apri la modalità sfogliabile.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="photosCountBadge" class="px-3 py-1 rounded-full bg-paper border border-line text-xs font-medium text-ink">
+              0 fotografie
+            </span>
+          </div>
+        </div>
+
+        <!-- Stato vuoto per volume senza foto -->
+        <div id="emptyPhotosState" class="hidden bg-paper rounded-2xl border border-line p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-ivory border border-line text-muted flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h4 class="font-editorial text-xl font-semibold text-ink">Questo Foto Book non contiene ancora fotografie</h4>
+          <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">
+            Carica immagini in alta definizione tramite il riquadro qui sopra per iniziare a comporre e sfogliare il tuo volume.
+          </p>
+        </div>
+
+        <!-- Griglia fotografie -->
+        <div id="photosGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie di pagina sobrio -->
+  <footer class="border-t border-line bg-paper/70 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle">
+      <span>Foto Book — Galleria &amp; Studio Fotografico Editoriale</span>
+      <span>Qualità originale preservata · Salvataggio locale persistente nel browser</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 1: Crea / Modifica Foto Book                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="bookModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookModalTitle"
+  >
+    <div class="bg-paper border border-line rounded-2xl max-w-lg w-full shadow-sheet overflow-hidden plate-animate">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.15em] text-bronze font-semibold">Archivio Editoriale</p>
+          <h3 id="bookModalTitle" class="font-editorial text-2xl font-semibold text-ink">Crea Nuovo Foto Book</h3>
+        </div>
+        <button
+          id="closeBookModalBtn"
+          type="button"
+          class="p-2 rounded-xl text-muted hover:text-ink hover:bg-ivory transition-colors cursor-pointer"
+          aria-label="Chiudi finestra"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="bookModalForm" class="p-6 space-y-4">
+        <input type="hidden" id="editingBookId" value="" />
+
+        <div>
+          <label for="bookNameInput" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Nome del Foto Book *
+          </label>
+          <input
+            id="bookNameInput"
+            type="text"
+            required
+            maxlength="90"
+            placeholder="Es. Autunno in Val d'Orcia, Ritratto di Milano..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm text-ink transition-colors"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="bookLocationInput" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+              Luogo / Tema (opzionale)
+            </label>
+            <input
+              id="bookLocationInput"
+              type="text"
+              maxlength="70"
+              placeholder="Es. Toscana, Italia"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm text-ink transition-colors"
+            />
+          </div>
+          <div>
+            <label for="bookYearInput" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+              Anno / Periodo (opzionale)
+            </label>
+            <input
+              id="bookYearInput"
+              type="text"
+              maxlength="30"
+              placeholder="Es. 2026"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm text-ink transition-colors"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="bookDescriptionInput" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Nota o Sottotitolo Editoriale (opzionale)
+          </label>
+          <textarea
+            id="bookDescriptionInput"
+            rows="3"
+            maxlength="320"
+            placeholder="Descrivi l'ispirazione, la serie fotografica o il percorso narrativo del volume..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm text-ink transition-colors resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Scelta copertina tra le foto del volume (se in modifica e presenti foto) -->
+        <div id="coverSelectorGroup" class="hidden">
+          <label for="bookCoverSelect" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Immagine di Copertina
+          </label>
+          <select
+            id="bookCoverSelect"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm text-ink transition-colors"
+          ></select>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            id="cancelBookModalBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-line bg-ivory hover:bg-gallery text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+          >
+            Annulla
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-bronze hover:bg-bronze-dark text-white text-sm font-medium transition-colors shadow-sm cursor-pointer"
+          >
+            Salva Foto Book
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 2: Conferma Eliminazione (Senza alert/confirm nativi)          -->
+  <!-- ===================================================================== -->
+  <div
+    id="confirmModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+  >
+    <div class="bg-paper border border-line rounded-2xl max-w-md w-full shadow-sheet p-6 space-y-4 plate-animate">
+      <div class="space-y-1.5">
+        <p class="text-[11px] uppercase tracking-[0.15em] text-red-700 font-semibold">Conferma Operazione</p>
+        <h3 id="confirmModalTitle" class="font-editorial text-2xl font-semibold text-ink">Eliminare elemento?</h3>
+        <p id="confirmModalMessage" class="text-sm text-muted leading-relaxed"></p>
+      </div>
+      <div class="pt-2 flex items-center justify-end gap-2.5">
+        <button
+          id="confirmCancelBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-line bg-ivory hover:bg-gallery text-sm font-medium text-ink transition-colors cursor-pointer"
+        >
+          Annulla
+        </button>
+        <button
+          id="confirmAcceptBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-medium transition-colors cursor-pointer"
+        >
+          Elimina definitivamente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 3: Modalità Sfogliabile Immersiva ("Modalità Sfogliabile")     -->
+  <!-- ===================================================================== -->
+  <div
+    id="flipbookModal"
+    class="fixed inset-0 z-50 hidden flex-col bg-[#121214] text-ivory select-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Modalità sfogliabile del Foto Book"
+  >
+    <!-- Barra superiore dello sfogliatore -->
+    <div class="h-15 sm:h-16 px-4 sm:px-6 border-b border-white/10 flex items-center justify-between gap-3 bg-[#17171A]/90 backdrop-blur-md shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="closeFlipbookBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/8 hover:bg-white/15 text-xs sm:text-sm font-medium text-ivory transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Esci</span>
+        </button>
+
+        <div class="min-w-0">
+          <h3 id="flipbookBookTitle" class="font-editorial text-lg sm:text-xl font-semibold text-white truncate">
+            Foto Book
+          </h3>
+          <p id="flipbookCounter" class="text-[11px] font-mono text-zinc-400">
+            Tavola 1 di 1
+          </p>
+        </div>
+      </div>
+
+      <!-- Controlli ispezione definizione e didascalia -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="toggleZoomBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/12 text-xs font-medium text-zinc-100 transition-colors cursor-pointer"
+          title="Passa tra adattamento allo schermo e ispezione alla risoluzione reale 100%"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <span id="zoomStatusLabel">Scala 100% (Originale)</span>
+        </button>
+
+        <button
+          id="toggleCaptionPanelBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/12 text-xs font-medium text-zinc-100 transition-colors cursor-pointer"
+        >
+          <span>Didascalia</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Area centrale tavola fotografica sfogliabile -->
+    <div
+      id="flipbookStage"
+      class="relative flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8 md:p-10"
+    >
+      <!-- Pulsante pagina precedente -->
+      <button
+        id="prevPageBtn"
+        type="button"
+        class="fixed left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none cursor-pointer shadow-lg"
+        aria-label="Fotografia precedente"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Tavola fotografica -->
+      <div id="flipbookPlateContainer" class="max-w-6xl w-full flex flex-col items-center justify-center gap-4">
+        <div
+          id="flipbookFrame"
+          class="relative bg-[#1A1A1E] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex items-center justify-center"
+        >
+          <img
+            id="flipbookImage"
+            src=""
+            alt=""
+            class="hi-res-image max-h-[66vh] sm:max-h-[70vh] w-auto max-w-full object-contain block"
+          />
+          <div
+            id="flipbookNonBrowserCard"
+            class="hidden p-8 sm:p-12 text-center space-y-3 max-w-md"
+          >
+            <p class="font-editorial text-2xl text-white">File ad Alta Definizione Salvato</p>
+            <p id="flipbookNonBrowserDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Scheda titolo, didascalia e dettagli tecnici della tavola -->
+        <div id="flipbookCaptionBox" class="max-w-3xl w-full text-center space-y-1.5 px-2">
+          <h4 id="flipbookPhotoTitle" class="font-editorial text-2xl sm:text-3xl font-semibold text-white"></h4>
+          <p id="flipbookPhotoCaption" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+          <div
+            id="flipbookPhotoSpecs"
+            class="pt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-400"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Pulsante pagina successiva -->
+      <button
+        id="nextPageBtn"
+        type="button"
+        class="fixed right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-black/80 border border-white/15 text-white flex items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none cursor-pointer shadow-lg"
+        aria-label="Fotografia successiva"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Striscia miniature inferiore per saltare rapidamente tra le tavole -->
+    <div class="border-t border-white/10 bg-[#17171A] px-4 py-3 shrink-0">
+      <div
+        id="flipbookThumbStrip"
+        class="max-w-6xl mx-auto flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1"
+      ></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICAZIONE JAVASCRIPT (IndexedDB + Gestione Foto Book + Sfogliatore) -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. CONFIGURAZIONE E STATO DELL'APPLICAZIONE
+       * ------------------------------------------------------------------- */
+      const DB_NAME = 'FotoBookEditorialDB_v1';
+      const DB_VERSION = 1;
+      const STORE_BOOKS = 'books';
+      const STORE_PHOTOS = 'photos';
+      const ACTIVE_BOOK_STORAGE_KEY = 'fotobook_active_book_id_v1';
+
+      const state = {
+        db: null,
+        books: [],
+        activeBookId: null,
+        photos: [], // Foto del volume attivo, ordinate per `order`
+        objectUrls: new Map(), // photoId -> ObjectURL per liberare memoria quando serve
+        viewer: {
+          isOpen: false,
+          index: 0,
+          fullResZoom: false,
+          showCaption: true,
+          touchStartX: null,
+          touchStartY: null,
+        },
+        confirmCallback: null,
+      };
+
+      /* -------------------------------------------------------------------
+       * 2. RIFERIMENTI DOM
+       * ------------------------------------------------------------------- */
+      const dom = {
+        brandHomeBtn: document.getElementById('brandHomeBtn'),
+        openCreateBookBtn: document.getElementById('openCreateBookBtn'),
+        persistenceBadge: document.getElementById('persistenceBadge'),
+        persistenceDot: document.getElementById('persistenceDot'),
+        persistenceText: document.getElementById('persistenceText'),
+        booksSummaryCount: document.getElementById('booksSummaryCount'),
+        storageEstimateBadge: document.getElementById('storageEstimateBadge'),
+        booksGrid: document.getElementById('booksGrid'),
+
+        activeBookWorkspace: document.getElementById('activeBookWorkspace'),
+        activeBookMetaBadge: document.getElementById('activeBookMetaBadge'),
+        activeBookTitle: document.getElementById('activeBookTitle'),
+        activeBookSubtitle: document.getElementById('activeBookSubtitle'),
+        openViewerBtn: document.getElementById('openViewerBtn'),
+        editActiveBookBtn: document.getElementById('editActiveBookBtn'),
+        deleteActiveBookBtn: document.getElementById('deleteActiveBookBtn'),
+
+        dropZone: document.getElementById('dropZone'),
+        photoFileInput: document.getElementById('photoFileInput'),
+        uploadProgressBox: document.getElementById('uploadProgressBox'),
+        uploadProgressLabel: document.getElementById('uploadProgressLabel'),
+        uploadProgressPercent: document.getElementById('uploadProgressPercent'),
+        uploadProgressBar: document.getElementById('uploadProgressBar'),
+
+        photosCountBadge: document.getElementById('photosCountBadge'),
+        emptyPhotosState: document.getElementById('emptyPhotosState'),
+        photosGrid: document.getElementById('photosGrid'),
+
+        bookModal: document.getElementById('bookModal'),
+        bookModalTitle: document.getElementById('bookModalTitle'),
+        closeBookModalBtn: document.getElementById('closeBookModalBtn'),
+        cancelBookModalBtn: document.getElementById('cancelBookModalBtn'),
+        bookModalForm: document.getElementById('bookModalForm'),
+        editingBookId: document.getElementById('editingBookId'),
+        bookNameInput: document.getElementById('bookNameInput'),
+        bookLocationInput: document.getElementById('bookLocationInput'),
+        bookYearInput: document.getElementById('bookYearInput'),
+        bookDescriptionInput: document.getElementById('bookDescriptionInput'),
+        coverSelectorGroup: document.getElementById('coverSelectorGroup'),
+        bookCoverSelect: document.getElementById('bookCoverSelect'),
+
+        confirmModal: document.getElementById('confirmModal'),
+        confirmModalTitle: document.getElementById('confirmModalTitle'),
+        confirmModalMessage: document.getElementById('confirmModalMessage'),
+        confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+        confirmAcceptBtn: document.getElementById('confirmAcceptBtn'),
+
+        flipbookModal: document.getElementById('flipbookModal'),
+        closeFlipbookBtn: document.getElementById('closeFlipbookBtn'),
+        flipbookBookTitle: document.getElementById('flipbookBookTitle'),
+        flipbookCounter: document.getElementById('flipbookCounter'),
+        toggleZoomBtn: document.getElementById('toggleZoomBtn'),
+        zoomStatusLabel: document.getElementById('zoomStatusLabel'),
+        toggleCaptionPanelBtn: document.getElementById('toggleCaptionPanelBtn'),
+        flipbookStage: document.getElementById('flipbookStage'),
+        prevPageBtn: document.getElementById('prevPageBtn'),
+        nextPageBtn: document.getElementById('nextPageBtn'),
+        flipbookPlateContainer: document.getElementById('flipbookPlateContainer'),
+        flipbookFrame: document.getElementById('flipbookFrame'),
+        flipbookImage: document.getElementById('flipbookImage'),
+        flipbookNonBrowserCard: document.getElementById('flipbookNonBrowserCard'),
+        flipbookNonBrowserDesc: document.getElementById('flipbookNonBrowserDesc'),
+        flipbookCaptionBox: document.getElementById('flipbookCaptionBox'),
+        flipbookPhotoTitle: document.getElementById('flipbookPhotoTitle'),
+        flipbookPhotoCaption: document.getElementById('flipbookPhotoCaption'),
+        flipbookPhotoSpecs: document.getElementById('flipbookPhotoSpecs'),
+        flipbookThumbStrip: document.getElementById('flipbookThumbStrip'),
+
+        toastContainer: document.getElementById('toastContainer'),
+      };
+
+      /* -------------------------------------------------------------------
+       * 3. UTILITÀ DI FORMATTAZIONE E SICUREZZA
+       * ------------------------------------------------------------------- */
+      function generateId(prefix = 'id') {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return `${prefix}_${window.crypto.randomUUID()}`;
+        }
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+        const value = bytes / Math.pow(1024, i);
+        return `${value >= 10 || i === 0 ? value.toFixed(0) : value.toFixed(2)} ${units[i]}`;
+      }
+
+      function detectFormatBadge(file) {
+        const name = (file.name || '').toLowerCase();
+        const type = (file.type || '').toLowerCase();
+
+        if (type.includes('jpeg') || type.includes('jpg') || name.endsWith('.jpg') || name.endsWith('.jpeg')) return 'JPG';
+        if (type.includes('png') || name.endsWith('.png')) return 'PNG';
+        if (type.includes('webp') || name.endsWith('.webp')) return 'WEBP';
+        if (type.includes('avif') || name.endsWith('.avif')) return 'AVIF';
+        if (type.includes('gif') || name.endsWith('.gif')) return 'GIF';
+        if (type.includes('svg') || name.endsWith('.svg')) return 'SVG';
+        if (type.includes('bmp') || name.endsWith('.bmp')) return 'BMP';
+        if (type.includes('heic') || type.includes('heif') || name.endsWith('.heic') || name.endsWith('.heif')) return 'HEIC';
+        if (type.includes('tiff') || name.endsWith('.tif') || name.endsWith('.tiff')) return 'TIFF';
+
+        const ext = name.includes('.') ? name.split('.').pop().toUpperCase() : 'IMG';
+        return ext || 'IMG';
+      }
+
+      function stripExtension(filename) {
+        if (!filename) return 'Fotografia senza titolo';
+        const dotIndex = filename.lastIndexOf('.');
+        const base = dotIndex > 0 ? filename.slice(0, dotIndex) : filename;
+        return base.replace(/[_-]+/g, ' ').trim() || 'Fotografia senza titolo';
+      }
+
+      function showToast(message, type = 'info') {
+        const el = document.createElement('div');
+        const accentClass =
+          type === 'error'
+            ? 'border-red-300 bg-red-50 text-red-900'
+            : type === 'success'
+            ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+            : 'border-line bg-paper text-ink';
+
+        el.className = `pointer-events-auto border ${accentClass} rounded-xl px-4 py-3 shadow-gallery text-xs sm:text-sm font-medium flex items-center justify-between gap-3 plate-animate`;
+        el.innerHTML = `
+          <span>${escapeHtml(message)}</span>
+          <button type="button" class="text-current opacity-60 hover:opacity-100 text-xs font-bold px-1 cursor-pointer" aria-label="Chiudi notifica">✕</button>
+        `;
+
+        const closeBtn = el.querySelector('button');
+        const removeToast = () => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        };
+        closeBtn.addEventListener('click', removeToast);
+        dom.toastContainer.appendChild(el);
+        setTimeout(removeToast, 3800);
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. DATABASE INDEXEDDB (PERSISTENZA VOLUMI E FILE ORIGINALI HD)
+       * ------------------------------------------------------------------- */
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('IndexedDB non supportato in questo browser'));
+            return;
+          }
+
+          const request = window.indexedDB.open(DB_NAME, DB_VERSION);
+
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+
+            if (!db.objectStoreNames.contains(STORE_BOOKS)) {
+              const bookStore = db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
+              bookStore.createIndex('createdAt', 'createdAt', { unique: false });
+            }
+
+            if (!db.objectStoreNames.contains(STORE_PHOTOS)) {
+              const photoStore = db.createObjectStore(STORE_PHOTOS, { keyPath: 'id' });
+              photoStore.createIndex('bookId', 'bookId', { unique: false });
+              photoStore.createIndex('order', 'order', { unique: false });
+            }
+          };
+
+          request.onsuccess = (event) => {
+            resolve(event.target.result);
+          };
+
+          request.onerror = () => {
+            reject(request.error || new Error('Errore durante l’apertura di IndexedDB'));
+          };
+        });
+      }
+
+      function idbGetAllBooks() {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction(STORE_BOOKS, 'readonly');
+            const store = tx.objectStore(STORE_BOOKS);
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const items = Array.isArray(req.result) ? req.result : [];
+              items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              resolve(items);
+            };
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbPutBook(book) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction(STORE_BOOKS, 'readwrite');
+            const store = tx.objectStore(STORE_BOOKS);
+            const req = store.put(book);
+            req.onsuccess = () => resolve(book);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbDeleteBookCascade(bookId) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction([STORE_BOOKS, STORE_PHOTOS], 'readwrite');
+            const bookStore = tx.objectStore(STORE_BOOKS);
+            const photoStore = tx.objectStore(STORE_PHOTOS);
+            const photoIndex = photoStore.index('bookId');
+
+            bookStore.delete(bookId);
+
+            const cursorReq = photoIndex.openCursor(IDBKeyRange.only(bookId));
+            cursorReq.onsuccess = (event) => {
+              const cursor = event.target.result;
+              if (cursor) {
+                cursor.delete();
+                cursor.continue();
+              }
+            };
+
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbGetPhotosByBook(bookId) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction(STORE_PHOTOS, 'readonly');
+            const store = tx.objectStore(STORE_PHOTOS);
+            const index = store.index('bookId');
+            const req = index.getAll(IDBKeyRange.only(bookId));
+            req.onsuccess = () => {
+              const items = Array.isArray(req.result) ? req.result : [];
+              items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+              resolve(items);
+            };
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbPutPhoto(photo) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction(STORE_PHOTOS, 'readwrite');
+            const store = tx.objectStore(STORE_PHOTOS);
+            const req = store.put(photo);
+            req.onsuccess = () => resolve(photo);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbDeletePhoto(photoId) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = state.db.transaction(STORE_PHOTOS, 'readwrite');
+            const store = tx.objectStore(STORE_PHOTOS);
+            const req = store.delete(photoId);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function updateStorageEstimate() {
+        try {
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            const est = await navigator.storage.estimate();
+            const usage = est.usage || 0;
+            dom.storageEstimateBadge.textContent = `Archivio: ${formatBytes(usage)}`;
+          } else {
+            dom.storageEstimateBadge.textContent = 'Archivio: Locale';
+          }
+        } catch (_) {
+          dom.storageEstimateBadge.textContent = 'Archivio: Locale';
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. FOTO BOOK INIZIALE DI ESEMPIO (CON TAVOLA SVG AD ALTA RISOLUZIONE)
+       * ------------------------------------------------------------------- */
+      function createSampleSvgBlob() {
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600" viewBox="0 0 2400 1600">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9E2D5"/>
+      <stop offset="55%" stop-color="#F6F2EA"/>
+      <stop offset="100%" stop-color="#DFC7A7"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A7B5B"/>
+      <stop offset="100%" stop-color="#765A3E"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C5A2B"/>
+      <stop offset="100%" stop-color="#4A2E14"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="1600" fill="url(#skyGrad)"/>
+  <circle cx="1760" cy="430" r="155" fill="#FBF8F3" opacity="0.82"/>
+  <path d="M0 930 Q540 740 1120 910 T2400 840 L2400 1600 L0 1600 Z" fill="url(#hillBack)" opacity="0.88"/>
+  <path d="M0 1090 Q680 910 1320 1070 T2400 990 L2400 1600 L0 1600 Z" fill="url(#hillFront)"/>
+  <rect x="1165" y="795" width="70" height="115" rx="6" fill="#2A2420"/>
+  <polygon points="1150,798 1200,752 1250,798" fill="#8C5A2B"/>
+  <g transform="translate(140, 1340)">
+    <text x="0" y="0" font-family="Georgia, serif" font-size="36" fill="#FAF9F6" letter-spacing="2">TAVOLA DI ESEMPIO — LUCE D’AUTUNNO</text>
+    <text x="0" y="42" font-family="sans-serif" font-size="22" fill="#E4D7C5">Carica le tue foto in JPG, PNG, WEBP, AVIF, SVG o altri formati alla massima definizione</text>
+  </g>
+</svg>`;
+        return new Blob([svgContent], { type: 'image/svg+xml' });
+      }
+
+      async function seedInitialGalleryIfEmpty() {
+        const existingBooks = await idbGetAllBooks();
+        if (existingBooks.length > 0) return existingBooks;
+
+        const bookId = generateId('book');
+        const now = Date.now();
+        const sampleBook = {
+          id: bookId,
+          title: 'Luce e Paesaggio',
+          location: 'Toscana & Appennini',
+          year: '2026',
+          description: 'Volume inaugurale di esempio: carica le tue fotografie originali o crea nuovi Foto Book dedicati ai tuoi progetti.',
+          coverPhotoId: null,
+          createdAt: now,
+          updatedAt: now,
+        };
+
+        const sampleBlob = createSampleSvgBlob();
+        const photoId = generateId('photo');
+        const samplePhoto = {
+          id: photoId,
+          bookId,
+          title: 'Colline all’Alba',
+          caption: 'Prime luci sul profilo collinare. Sostituisci o affianca questa tavola con i tuoi scatti originali.',
+          fileName: 'colline-alba-2400x1600.svg',
+          mimeType: 'image/svg+xml',
+          formatBadge: 'SVG',
+          fileSize: sampleBlob.size,
+          width: 2400,
+          height: 1600,
+          isBrowserRenderable: true,
+          blob: sampleBlob,
+          order: 0,
+          createdAt: now,
+        };
+
+        sampleBook.coverPhotoId = photoId;
+        await idbPutBook(sampleBook);
+        await idbPutPhoto(samplePhoto);
+
+        return [sampleBook];
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. GESTIONE OBJECT URL (PRESERVAZIONE QUALITÀ E MEMORIA)
+       * ------------------------------------------------------------------- */
+      function getPhotoUrl(photo) {
+        if (!photo || !photo.blob || photo.isBrowserRenderable === false) return '';
+        if (state.objectUrls.has(photo.id)) {
+          return state.objectUrls.get(photo.id);
+        }
+        const url = URL.createObjectURL(photo.blob);
+        state.objectUrls.set(photo.id, url);
+        return url;
+      }
+
+      function revokeAllPhotoUrls() {
+        for (const url of state.objectUrls.values()) {
+          try {
+            URL.revokeObjectURL(url);
+          } catch (_) {}
+        }
+        state.objectUrls.clear();
+      }
+
+      function revokePhotoUrl(photoId) {
+        if (state.objectUrls.has(photoId)) {
+          try {
+            URL.revokeObjectURL(state.objectUrls.get(photoId));
+          } catch (_) {}
+          state.objectUrls.delete(photoId);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. LETTURA DIMENSIONI ORIGINALI SENZA RICOMPRESSIONE
+       * ------------------------------------------------------------------- */
+      function inspectImageFile(file) {
+        return new Promise((resolve) => {
+          const formatBadge = detectFormatBadge(file);
+          const isSvg = formatBadge === 'SVG';
+
+          // Per SVG leggiamo width/height/viewBox se presenti per indicare dimensioni reali
+          if (isSvg) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              let width = null;
+              let height = null;
+              try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(String(reader.result || ''), 'image/svg+xml');
+                const svgEl = doc.querySelector('svg');
+                if (svgEl) {
+                  const wAttr = parseFloat(svgEl.getAttribute('width'));
+                  const hAttr = parseFloat(svgEl.getAttribute('height'));
+                  if (!Number.isNaN(wAttr) && !Number.isNaN(hAttr) && wAttr > 0 && hAttr > 0) {
+                    width = Math.round(wAttr);
+                    height = Math.round(hAttr);
+                  } else {
+                    const vb = (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/);
+                    if (vb.length === 4) {
+                      const vw = parseFloat(vb[2]);
+                      const vh = parseFloat(vb[3]);
+                      if (!Number.isNaN(vw) && !Number.isNaN(vh) && vw > 0 && vh > 0) {
+                        width = Math.round(vw);
+                        height = Math.round(vh);
+                      }
+                    }
+                  }
+                }
+              } catch (_) {}
+              resolve({ width, height, isBrowserRenderable: true });
+            };
+            reader.onerror = () => resolve({ width: null, height: null, isBrowserRenderable: true });
+            reader.readAsText(file);
+            return;
+          }
+
+          // Per formati raster (JPG, PNG, WEBP, AVIF, GIF, BMP, HEIC/TIFF se supportati)
+          const tempUrl = URL.createObjectURL(file);
+          const img = new Image();
+
+          const cleanupAndResolve = (width, height, isBrowserRenderable) => {
+            try {
+              URL.revokeObjectURL(tempUrl);
+            } catch (_) {}
+            resolve({ width, height, isBrowserRenderable });
+          };
+
+          img.onload = () => {
+            const w = img.naturalWidth > 0 ? img.naturalWidth : null;
+            const h = img.naturalHeight > 0 ? img.naturalHeight : null;
+            cleanupAndResolve(w, h, Boolean(w && h));
+          };
+
+          img.onerror = () => {
+            // Alcuni browser non decodificano nativamente HEIC/TIFF: manteniamo comunque il file originale salvato
+            cleanupAndResolve(null, null, false);
+          };
+
+          img.src = tempUrl;
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. RENDERING DELLA COLLEZIONE DI FOTO BOOK
+       * ------------------------------------------------------------------- */
+      function getBookCoverUrl(book, allBookPhotos) {
+        if (!allBookPhotos || allBookPhotos.length === 0) return '';
+        const chosen =
+          (book.coverPhotoId && allBookPhotos.find((p) => p.id === book.coverPhotoId)) ||
+          allBookPhotos[0];
+        return chosen && chosen.isBrowserRenderable !== false ? getPhotoUrl(chosen) : '';
+      }
+
+      async function renderBooksGrid() {
+        const totalBooks = state.books.length;
+        dom.booksSummaryCount.textContent = `${totalBooks} ${totalBooks === 1 ? 'volume' : 'volumi'}`;
+
+        if (totalBooks === 0) {
+          dom.booksGrid.innerHTML = `
+            <div class="col-span-full bg-paper border border-line rounded-2xl p-10 text-center space-y-3 shadow-gallery">
+              <h3 class="font-editorial text-2xl font-semibold text-ink">Nessun Foto Book ancora creato</h3>
+              <p class="text-sm text-muted max-w-md mx-auto">
+                Crea il tuo primo Foto Book con un nome dedicato e inizia a caricare fotografie alla massima definizione.
+              </p>
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="document.getElementById('openCreateBookBtn').click()"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bronze hover:bg-bronze-dark text-white text-sm font-medium transition-colors cursor-pointer"
+                >
+                  <span>Crea il tuo primo Foto Book</span>
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Recupera le foto per ciascun volume per mostrare conteggio e anteprima copertina
+        const cardsHtml = await Promise.all(
+          state.books.map(async (book) => {
+            const bookPhotos = await idbGetPhotosByBook(book.id);
+            const coverUrl = getBookCoverUrl(book, bookPhotos);
+            const isSelected = book.id === state.activeBookId;
+            const photoCount = bookPhotos.length;
+
+            const metaParts = [];
+            if (book.location) metaParts.push(book.location);
+            if (book.year) metaParts.push(book.year);
+            const metaLine = metaParts.join(' · ') || 'Archivio Fotografico';
+
+            const coverMarkup = coverUrl
+              ? `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(book.title)}" class="hi-res-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />`
+              : `<div class="w-full h-full flex flex-col items-center justify-center bg-gallery text-subtle p-4 text-center">
+                   <svg class="w-8 h-8 mb-2 text-bronze/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                     <path d="M2 6s3-2 7-2 7 2 7 2v14s-3-2-7-2-7 2-7 2V6z"></path>
+                     <path d="M16 6s3-2 5-2v14s-2-1-5 0"></path>
+                   </svg>
+                   <span class="text-xs font-medium">Copertina in attesa di foto</span>
+                 </div>`;
+
+            return `
+              <article
+                data-book-id="${escapeHtml(book.id)}"
+                class="book-card group bg-paper rounded-2xl border ${
+                  isSelected ? 'border-bronze ring-2 ring-bronze/20' : 'border-line hover:border-zinc-300'
+                } shadow-gallery overflow-hidden flex flex-col transition-all cursor-pointer"
+              >
+                <div class="relative aspect-[16/10] w-full bg-gallery overflow-hidden border-b border-line">
+                  ${coverMarkup}
+                  <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full bg-paper/92 backdrop-blur-xs text-[11px] font-semibold text-ink border border-line/80 shadow-xs">
+                      ${photoCount} ${photoCount === 1 ? 'foto' : 'foto'}
+                    </span>
+                    ${
+                      isSelected
+                        ? `<span class="px-2.5 py-1 rounded-full bg-bronze text-white text-[11px] font-medium shadow-xs">Aperto</span>`
+                        : ''
+                    }
+                  </div>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-1">
+                    <p class="text-[11px] uppercase tracking-[0.14em] text-bronze font-semibold truncate">
+                      ${escapeHtml(metaLine)}
+                    </p>
+                    <h3 class="font-editorial text-2xl font-semibold text-ink group-hover:text-bronze transition-colors leading-snug break-words">
+                      ${escapeHtml(book.title)}
+                    </h3>
+                    ${
+                      book.description
+                        ? `<p class="text-xs text-muted line-clamp-2 leading-relaxed pt-0.5">${escapeHtml(book.description)}</p>`
+                        : ''
+                    }
+                  </div>
+
+                  <div class="pt-2 border-t border-line/70 flex items-center justify-between gap-2 text-xs">
+                    <button
+                      type="button"
+                      data-action="select-book"
+                      data-book-id="${escapeHtml(book.id)}"
+                      class="font-semibold text-ink hover:text-bronze transition-colors cursor-pointer"
+                    >
+                      Apri &amp; Gestisci →
+                    </button>
+
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-action="flip-book"
+                        data-book-id="${escapeHtml(book.id)}"
+                        ${photoCount === 0 ? 'disabled' : ''}
+                        class="px-2.5 py-1 rounded-lg bg-ivory hover:bg-bronze-soft text-ink hover:text-bronze disabled:opacity-35 disabled:pointer-events-none font-medium transition-colors cursor-pointer"
+                        title="Sfoglia questo Foto Book"
+                      >
+                        Sfoglia
+                      </button>
+                      <button
+                        type="button"
+                        data-action="edit-book"
+                        data-book-id="${escapeHtml(book.id)}"
+                        class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-ivory transition-colors cursor-pointer"
+                        title="Rinomina o modifica Foto Book"
+                        aria-label="Rinomina o modifica Foto Book"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9"></path>
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+        );
+
+        dom.booksGrid.innerHTML = cardsHtml.join('');
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. RENDERING SPAZIO DI LAVORO E TAVOLE DEL FOTO BOOK ATTIVO
+       * ------------------------------------------------------------------- */
+      function getActiveBook() {
+        return state.books.find((b) => b.id === state.activeBookId) || null;
+      }
+
+      function renderActiveBookWorkspace() {
+        const book = getActiveBook();
+        if (!book) {
+          dom.activeBookWorkspace.classList.add('hidden');
+          return;
+        }
+
+        dom.activeBookWorkspace.classList.remove('hidden');
+        dom.activeBookTitle.textContent = book.title;
+        dom.activeBookSubtitle.textContent =
+          book.description ||
+          'Aggiungi fotografie in alta definizione, assegna un titolo a ciascuna tavola e sfoglia il volume in modalità immersiva.';
+
+        const metaBits = [];
+        if (book.location) metaBits.push(book.location);
+        if (book.year) metaBits.push(`Anno ${book.year}`);
+        metaBits.push(`${state.photos.length} ${state.photos.length === 1 ? 'tavola' : 'tavole'}`);
+        dom.activeBookMetaBadge.textContent = metaBits.join(' · ');
+
+        dom.openViewerBtn.disabled = state.photos.length === 0;
+        dom.photosCountBadge.textContent = `${state.photos.length} ${state.photos.length === 1 ? 'fotografia' : 'fotografie'}`;
+
+        if (state.photos.length === 0) {
+          dom.emptyPhotosState.classList.remove('hidden');
+          dom.photosGrid.innerHTML = '';
+          return;
+        }
+
+        dom.emptyPhotosState.classList.add('hidden');
+
+        dom.photosGrid.innerHTML = state.photos
+          .map((photo, idx) => {
+            const url = getPhotoUrl(photo);
+            const dimsLabel =
+              photo.width && photo.height ? `${photo.width} × ${photo.height} px` : 'Definizione originale';
+            const sizeLabel = formatBytes(photo.fileSize);
+            const isFirst = idx === 0;
+            const isLast = idx === state.photos.length - 1;
+            const isCover = book.coverPhotoId === photo.id || (!book.coverPhotoId && idx === 0);
+
+            const mediaMarkup =
+              photo.isBrowserRenderable !== false && url
+                ? `<img
+                     src="${escapeHtml(url)}"
+                     alt="${escapeHtml(photo.title)}"
+                     loading="lazy"
+                     class="hi-res-image w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                   />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center bg-gallery p-5 text-center">
+                     <span class="font-mono text-xs font-semibold text-bronze px-2.5 py-1 rounded bg-paper border border-line mb-2">
+                       ${escapeHtml(photo.formatBadge)}
+                     </span>
+                     <p class="text-xs font-medium text-ink">${escapeHtml(photo.fileName)}</p>
+                     <p class="text-[11px] text-muted mt-1">File originale conservato in archivio</p>
+                   </div>`;
+
+            return `
+              <article
+                data-photo-id="${escapeHtml(photo.id)}"
+                class="photo-card group bg-paper rounded-2xl border border-line hover:border-zinc-300 shadow-gallery overflow-hidden flex flex-col transition-all"
+              >
+                <!-- Anteprima ad alta definizione -->
+                <div
+                  data-action="open-at-photo"
+                  data-photo-index="${idx}"
+                  class="relative aspect-[4/3] w-full bg-gallery overflow-hidden border-b border-line cursor-pointer"
+                  title="Clicca per sfogliare a partire da questa fotografia"
+                >
+                  ${mediaMarkup}
+
+                  <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-ink/80 text-white font-mono text-[11px]">
+                      #${idx + 1}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md bg-paper/92 text-ink border border-line font-mono text-[11px] font-medium">
+                      ${escapeHtml(photo.formatBadge)}
+                    </span>
+                    ${
+                      isCover
+                        ? `<span class="px-2 py-0.5 rounded-md bg-bronze text-white text-[10px] font-semibold tracking-wide uppercase">Copertina</span>`
+                        : ''
+                    }
+                  </div>
+                </div>
+
+                <!-- Campi nome foto e didascalia modificabili -->
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div>
+                      <label class="block text-[10px] uppercase tracking-[0.14em] text-subtle font-semibold mb-1">
+                        Nome della Fotografia
+                      </label>
+                      <input
+                        type="text"
+                        data-field="photo-title"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        value="${escapeHtml(photo.title)}"
+                        maxlength="120"
+                        placeholder="Dai un nome a questa foto..."
+                        class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-sm font-medium text-ink transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label class="block text-[10px] uppercase tracking-[0.14em] text-subtle font-semibold mb-1">
+                        Didascalia / Nota (opzionale)
+                      </label>
+                      <input
+                        type="text"
+                        data-field="photo-caption"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        value="${escapeHtml(photo.caption || '')}"
+                        maxlength="220"
+                        placeholder="Aggiungi una didascalia per la lettura..."
+                        class="w-full px-3 py-1.5 rounded-xl bg-ivory border border-line focus:border-bronze focus:bg-paper focus:outline-none text-xs text-muted focus:text-ink transition-colors"
+                      />
+                    </div>
+
+                    <!-- Metadati tecnici e risoluzione originale -->
+                    <div class="pt-1 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono text-subtle">
+                      <span>${escapeHtml(dimsLabel)}</span>
+                      <span>${escapeHtml(sizeLabel)}</span>
+                    </div>
+                  </div>
+
+                  <!-- Controlli ordine, copertina, lettura ed eliminazione -->
+                  <div class="pt-2.5 border-t border-line/80 flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-action="move-photo-up"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        ${isFirst ? 'disabled' : ''}
+                        class="p-1.5 rounded-lg border border-line bg-ivory hover:bg-gallery disabled:opacity-30 disabled:pointer-events-none text-ink transition-colors cursor-pointer"
+                        title="Sposta indietro nell'ordine del libro"
+                        aria-label="Sposta indietro"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="move-photo-down"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        ${isLast ? 'disabled' : ''}
+                        class="p-1.5 rounded-lg border border-line bg-ivory hover:bg-gallery disabled:opacity-30 disabled:pointer-events-none text-ink transition-colors cursor-pointer"
+                        title="Sposta avanti nell'ordine del libro"
+                        aria-label="Sposta avanti"
+                      >
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="set-cover"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        class="ml-1 px-2 py-1 rounded-lg text-[11px] font-medium ${
+                          isCover
+                            ? 'bg-bronze-soft text-bronze border border-bronze/25'
+                            : 'bg-ivory hover:bg-gallery text-muted hover:text-ink border border-line'
+                        } transition-colors cursor-pointer"
+                        title="Imposta come copertina del Foto Book"
+                      >
+                        ${isCover ? 'In copertina' : 'Usa copertina'}
+                      </button>
+                    </div>
+
+                    <div class="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-action="open-at-photo"
+                        data-photo-index="${idx}"
+                        class="px-2.5 py-1 rounded-lg bg-ink hover:bg-zinc-800 text-ivory text-[11px] font-medium transition-colors cursor-pointer"
+                      >
+                        Sfoglia
+                      </button>
+                      <button
+                        type="button"
+                        data-action="delete-photo"
+                        data-photo-id="${escapeHtml(photo.id)}"
+                        class="p-1.5 rounded-lg text-muted hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                        title="Rimuovi fotografia"
+                        aria-label="Rimuovi fotografia"
+                      >
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      /* -------------------------------------------------------------------
+       * 10. SELEZIONE E CARICAMENTO DEL FOTO BOOK ATTIVO
+       * ------------------------------------------------------------------- */
+      async function selectBook(bookId, scrollToWorkspace = false) {
+        const book = state.books.find((b) => b.id === bookId);
+        state.activeBookId = book ? book.id : null;
+
+        try {
+          if (state.activeBookId) {
+            localStorage.setItem(ACTIVE_BOOK_STORAGE_KEY, state.activeBookId);
+          } else {
+            localStorage.removeItem(ACTIVE_BOOK_STORAGE_KEY);
+          }
+        } catch (_) {}
+
+        if (state.activeBookId) {
+          state.photos = await idbGetPhotosByBook(state.activeBookId);
+        } else {
+          state.photos = [];
+        }
+
+        await renderBooksGrid();
+        renderActiveBookWorkspace();
+
+        if (scrollToWorkspace && dom.activeBookWorkspace && !dom.activeBookWorkspace.classList.contains('hidden')) {
+          dom.activeBookWorkspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 11. CARICAMENTO MULTI-FORMATO AD ALTA DEFINIZIONE
+       * ------------------------------------------------------------------- */
+      async function handleFilesUpload(fileList) {
+        const book = getActiveBook();
+        if (!book) {
+          showToast('Seleziona o crea prima un Foto Book.', 'error');
+          return;
+        }
+
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        // Filtra eventuali file non immagine
+        const candidateFiles = files.filter((file) => {
+          const badge = detectFormatBadge(file);
+          return (
+            (file.type && file.type.startsWith('image/')) ||
+            ['JPG', 'PNG', 'WEBP', 'AVIF', 'GIF', 'SVG', 'BMP', 'HEIC', 'HEIF', 'TIFF', 'TIF'].includes(badge)
+          );
+        });
+
+        if (candidateFiles.length === 0) {
+          showToast('Nessun formato immagine riconosciuto tra i file selezionati.', 'error');
+          return;
+        }
+
+        dom.uploadProgressBox.classList.remove('hidden');
+        dom.uploadProgressBar.style.width = '0%';
+        dom.uploadProgressPercent.textContent = '0%';
+
+        let baseOrder =
+          state.photos.length > 0
+            ? Math.max(...state.photos.map((p) => (typeof p.order === 'number' ? p.order : 0))) + 1
+            : 0;
+
+        let addedCount = 0;
+        let nonRenderableCount = 0;
+
+        for (let i = 0; i < candidateFiles.length; i++) {
+          const file = candidateFiles[i];
+          const percent = Math.round(((i + 0.5) / candidateFiles.length) * 100);
+          dom.uploadProgressLabel.textContent = `Acquisizione file originale: ${file.name}`;
+          dom.uploadProgressBar.style.width = `${percent}%`;
+          dom.uploadProgressPercent.textContent = `${percent}%`;
+
+          try {
+            const inspection = await inspectImageFile(file);
+            if (!inspection.isBrowserRenderable) {
+              nonRenderableCount++;
+            }
+
+            const photoId = generateId('photo');
+            const newPhoto = {
+              id: photoId,
+              bookId: book.id,
+              title: stripExtension(file.name),
+              caption: '',
+              fileName: file.name,
+              mimeType: file.type || 'application/octet-stream',
+              formatBadge: detectFormatBadge(file),
+              fileSize: file.size || 0,
+              width: inspection.width,
+              height: inspection.height,
+              isBrowserRenderable: inspection.isBrowserRenderable,
+              blob: file, // Blob originale intatto senza ricompressione
+              order: baseOrder++,
+              createdAt: Date.now() + i,
+            };
+
+            await idbPutPhoto(newPhoto);
+            state.photos.push(newPhoto);
+            addedCount++;
+
+            if (!book.coverPhotoId) {
+              book.coverPhotoId = photoId;
+              book.updatedAt = Date.now();
+              await idbPutBook(book);
+            }
+          } catch (err) {
+            console.error('Errore salvataggio foto:', err);
+            showToast(`Impossibile importare "${file.name}".`, 'error');
+          }
+        }
+
+        dom.uploadProgressBar.style.width = '100%';
+        dom.uploadProgressPercent.textContent = '100%';
+
+        setTimeout(() => {
+          dom.uploadProgressBox.classList.add('hidden');
+        }, 550);
+
+        state.photos.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        renderActiveBookWorkspace();
+        await renderBooksGrid();
+        await updateStorageEstimate();
+
+        if (addedCount > 0) {
+          const extraMsg =
+            nonRenderableCount > 0
+              ? ` (${nonRenderableCount} file in formato non decodificato nativamente dal browser salvato comunque in archivio)`
+              : '';
+          showToast(
+            `${addedCount} ${addedCount === 1 ? 'fotografia aggiunta' : 'fotografie aggiunte'} alla massima definizione${extraMsg}.`,
+            'success'
+          );
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 12. MODIFICA NOME FOTO, DIDASCALIA, RIORDINO E RIMOZIONE
+       * ------------------------------------------------------------------- */
+      async function updatePhotoField(photoId, field, value) {
+        const photo = state.photos.find((p) => p.id === photoId);
+        if (!photo) return;
+
+        if (field === 'title') {
+          const cleaned = value.trim() || stripExtension(photo.fileName);
+          if (photo.title === cleaned) return;
+          photo.title = cleaned;
+        } else if (field === 'caption') {
+          if (photo.caption === value) return;
+          photo.caption = value;
+        }
+
+        await idbPutPhoto(photo);
+      }
+
+      async function movePhoto(photoId, direction) {
+        const idx = state.photos.findIndex((p) => p.id === photoId);
+        if (idx === -1) return;
+
+        const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+        if (targetIdx < 0 || targetIdx >= state.photos.length) return;
+
+        const temp = state.photos[idx];
+        state.photos[idx] = state.photos[targetIdx];
+        state.photos[targetIdx] = temp;
+
+        for (let i = 0; i < state.photos.length; i++) {
+          state.photos[i].order = i;
+          await idbPutPhoto(state.photos[i]);
+        }
+
+        renderActiveBookWorkspace();
+        await renderBooksGrid();
+      }
+
+      async function setBookCover(photoId) {
+        const book = getActiveBook();
+        if (!book) return;
+        book.coverPhotoId = photoId;
+        book.updatedAt = Date.now();
+        await idbPutBook(book);
+        renderActiveBookWorkspace();
+        await renderBooksGrid();
+        showToast('Immagine di copertina aggiornata.', 'success');
+      }
+
+      function requestDeletePhoto(photoId) {
+        const photo = state.photos.find((p) => p.id === photoId);
+        if (!photo) return;
+
+        openConfirmModal(
+          'Rimuovere fotografia?',
+          `La tavola "${photo.title}" verrà rimossa dal Foto Book "${getActiveBook()?.title || ''}".`,
+          async () => {
+            await idbDeletePhoto(photoId);
+            revokePhotoUrl(photoId);
+            state.photos = state.photos.filter((p) => p.id !== photoId);
+
+            for (let i = 0; i < state.photos.length; i++) {
+              state.photos[i].order = i;
+              await idbPutPhoto(state.photos[i]);
+            }
+
+            const book = getActiveBook();
+            if (book && book.coverPhotoId === photoId) {
+              book.coverPhotoId = state.photos.length > 0 ? state.photos[0].id : null;
+              book.updatedAt = Date.now();
+              await idbPutBook(book);
+            }
+
+            renderActiveBookWorkspace();
+            await renderBooksGrid();
+            await updateStorageEstimate();
+            showToast('Fotografia rimossa dal volume.', 'info');
+          }
+        );
+      }
+
+      /* -------------------------------------------------------------------
+       * 13. MODALE CREA / MODIFICA FOTO BOOK
+       * ------------------------------------------------------------------- */
+      async function openBookModal(bookToEdit = null) {
+        dom.bookModalForm.reset();
+        dom.editingBookId.value = '';
+        dom.coverSelectorGroup.classList.add('hidden');
+        dom.bookCoverSelect.innerHTML = '';
+
+        if (bookToEdit) {
+          dom.bookModalTitle.textContent = 'Modifica Foto Book';
+          dom.editingBookId.value = bookToEdit.id;
+          dom.bookNameInput.value = bookToEdit.title || '';
+          dom.bookLocationInput.value = bookToEdit.location || '';
+          dom.bookYearInput.value = bookToEdit.year || '';
+          dom.bookDescriptionInput.value = bookToEdit.description || '';
+
+          const bookPhotos = await idbGetPhotosByBook(bookToEdit.id);
+          if (bookPhotos.length > 0) {
+            dom.coverSelectorGroup.classList.remove('hidden');
+            dom.bookCoverSelect.innerHTML = bookPhotos
+              .map(
+                (p, idx) =>
+                  `<option value="${escapeHtml(p.id)}" ${bookToEdit.coverPhotoId === p.id ? 'selected' : ''}>#${
+                    idx + 1
+                  } — ${escapeHtml(p.title)}</option>`
+              )
+              .join('');
+          }
+        } else {
+          dom.bookModalTitle.textContent = 'Crea Nuovo Foto Book';
+        }
+
+        dom.bookModal.classList.remove('hidden');
+        dom.bookModal.classList.add('flex');
+        setTimeout(() => dom.bookNameInput.focus(), 40);
+      }
+
+      function closeBookModal() {
+        dom.bookModal.classList.add('hidden');
+        dom.bookModal.classList.remove('flex');
+      }
+
+      async function handleBookModalSubmit(event) {
+        event.preventDefault();
+        const title = dom.bookNameInput.value.trim();
+        if (!title) {
+          showToast('Inserisci un nome per il Foto Book.', 'error');
+          dom.bookNameInput.focus();
+          return;
+        }
+
+        const location = dom.bookLocationInput.value.trim();
+        const year = dom.bookYearInput.value.trim();
+        const description = dom.bookDescriptionInput.value.trim();
+        const editId = dom.editingBookId.value.trim();
+
+        if (editId) {
+          const existing = state.books.find((b) => b.id === editId);
+          if (!existing) return;
+
+          existing.title = title;
+          existing.location = location;
+          existing.year = year;
+          existing.description = description;
+          if (!dom.coverSelectorGroup.classList.contains('hidden') && dom.bookCoverSelect.value) {
+            existing.coverPhotoId = dom.bookCoverSelect.value;
+          }
+          existing.updatedAt = Date.now();
+
+          await idbPutBook(existing);
+          closeBookModal();
+          await renderBooksGrid();
+          if (state.activeBookId === existing.id) {
+            renderActiveBookWorkspace();
+          }
+          showToast(`Foto Book "${title}" aggiornato.`, 'success');
+        } else {
+          const newBook = {
+            id: generateId('book'),
+            title,
+            location,
+            year,
+            description,
+            coverPhotoId: null,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          };
+
+          await idbPutBook(newBook);
+          state.books.push(newBook);
+          closeBookModal();
+          await selectBook(newBook.id, true);
+          showToast(`Foto Book "${title}" creato. Ora puoi caricare le fotografie.`, 'success');
+        }
+      }
+
+      function requestDeleteBook(bookId) {
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+
+        openConfirmModal(
+          'Eliminare questo Foto Book?',
+          `Stai per eliminare il volume "${book.title}" e tutte le fotografie in esso contenute. L'operazione non può essere annullata.`,
+          async () => {
+            const bookPhotos = await idbGetPhotosByBook(bookId);
+            bookPhotos.forEach((p) => revokePhotoUrl(p.id));
+
+            await idbDeleteBookCascade(bookId);
+            state.books = state.books.filter((b) => b.id !== bookId);
+
+            if (state.activeBookId === bookId) {
+              const fallbackBook = state.books[0] || null;
+              await selectBook(fallbackBook ? fallbackBook.id : null, false);
+            } else {
+              await renderBooksGrid();
+            }
+
+            await updateStorageEstimate();
+            showToast(`Foto Book "${book.title}" eliminato.`, 'info');
+          }
+        );
+      }
+
+      /* -------------------------------------------------------------------
+       * 14. MODALE DI CONFERMA PERSONALIZZATA
+       * ------------------------------------------------------------------- */
+      function openConfirmModal(title, message, onConfirm) {
+        dom.confirmModalTitle.textContent = title;
+        dom.confirmModalMessage.textContent = message;
+        state.confirmCallback = onConfirm;
+        dom.confirmModal.classList.remove('hidden');
+        dom.confirmModal.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        state.confirmCallback = null;
+        dom.confirmModal.classList.add('hidden');
+        dom.confirmModal.classList.remove('flex');
+      }
+
+      /* -------------------------------------------------------------------
+       * 15. MODALITÀ SFOGLIABILE IMMERSIVA ("Modalità Sfogliabile")
+       * ------------------------------------------------------------------- */
+      async function openFlipbook(bookId, startIndex = 0) {
+        const book = state.books.find((b) => b.id === bookId) || getActiveBook();
+        if (!book) return;
+
+        // Se stiamo sfogliando un volume diverso da quello attivo, carichiamo le sue foto
+        let photosToBrowse = state.photos;
+        if (book.id !== state.activeBookId) {
+          photosToBrowse = await idbGetPhotosByBook(book.id);
+        }
+
+        if (!photosToBrowse || photosToBrowse.length === 0) {
+          showToast('Aggiungi almeno una fotografia per aprire la modalità sfogliabile.', 'info');
+          return;
+        }
+
+        state.viewer.activeBook = book;
+        state.viewer.photos = photosToBrowse;
+        state.viewer.index = Math.max(0, Math.min(startIndex, photosToBrowse.length - 1));
+        state.viewer.fullResZoom = false;
+        state.viewer.showCaption = true;
+        state.viewer.isOpen = true;
+
+        dom.flipbookBookTitle.textContent = book.title;
+        dom.flipbookModal.classList.remove('hidden');
+        dom.flipbookModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        renderFlipbookThumbStrip();
+        renderFlipbookPlate(true);
+      }
+
+      function closeFlipbook() {
+        state.viewer.isOpen = false;
+        dom.flipbookModal.classList.add('hidden');
+        dom.flipbookModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function applyZoomState() {
+        const photo = state.viewer.photos[state.viewer.index];
+        const canZoom = photo && photo.isBrowserRenderable !== false;
+
+        if (state.viewer.fullResZoom && canZoom) {
+          dom.zoomStatusLabel.textContent = 'Adatta allo Schermo';
+          dom.flipbookImage.className = 'hi-res-image max-w-none w-auto h-auto block cursor-zoom-out';
+          dom.flipbookStage.classList.add('items-start', 'justify-start');
+          dom.flipbookStage.classList.remove('items-center', 'justify-center');
+        } else {
+          dom.zoomStatusLabel.textContent = 'Scala 100% (Originale)';
+          dom.flipbookImage.className =
+            'hi-res-image max-h-[64vh] sm:max-h-[68vh] w-auto max-w-full object-contain block cursor-zoom-in';
+          dom.flipbookStage.classList.remove('items-start', 'justify-start');
+          dom.flipbookStage.classList.add('items-center', 'justify-center');
+        }
+      }
+
+      function renderFlipbookPlate(animate = true) {
+        const photos = state.viewer.photos || [];
+        const total = photos.length;
+        if (total === 0) return;
+
+        const idx = Math.max(0, Math.min(state.viewer.index, total - 1));
+        state.viewer.index = idx;
+        const photo = photos[idx];
+
+        dom.flipbookCounter.textContent = `Tavola ${idx + 1} di ${total}`;
+        dom.prevPageBtn.disabled = idx === 0;
+        dom.nextPageBtn.disabled = idx === total - 1;
+
+        if (animate) {
+          dom.flipbookPlateContainer.classList.remove('plate-animate');
+          void dom.flipbookPlateContainer.offsetWidth;
+          dom.flipbookPlateContainer.classList.add('plate-animate');
+        }
+
+        const url = getPhotoUrl(photo);
+        if (photo.isBrowserRenderable !== false && url) {
+          dom.flipbookImage.classList.remove('hidden');
+          dom.flipbookNonBrowserCard.classList.add('hidden');
+          dom.flipbookImage.src = url;
+          dom.flipbookImage.alt = photo.title;
+        } else {
+          dom.flipbookImage.classList.add('hidden');
+          dom.flipbookNonBrowserCard.classList.remove('hidden');
+          dom.flipbookNonBrowserDesc.textContent = `Il file "${photo.fileName}" (${photo.formatBadge}, ${formatBytes(
+            photo.fileSize
+          )}) è salvato nell'archivio locale ma il browser corrente non esegue il rendering diretto di questo formato.`;
+        }
+
+        applyZoomState();
+
+        dom.flipbookPhotoTitle.textContent = photo.title || 'Fotografia senza titolo';
+        dom.flipbookPhotoCaption.textContent = photo.caption || '';
+        dom.flipbookPhotoCaption.classList.toggle('hidden', !photo.caption);
+        dom.flipbookCaptionBox.classList.toggle('hidden', !state.viewer.showCaption);
+
+        const specs = [];
+        specs.push(`Formato: ${photo.formatBadge}`);
+        if (photo.width && photo.height) {
+          specs.push(`Risoluzione originale: ${photo.width} × ${photo.height} px`);
+        }
+        specs.push(`Peso file: ${formatBytes(photo.fileSize)}`);
+        specs.push(`File: ${photo.fileName}`);
+
+        dom.flipbookPhotoSpecs.innerHTML = specs.map((s) => `<span>${escapeHtml(s)}</span>`).join('');
+
+        // Evidenzia miniatura attiva
+        const thumbs = dom.flipbookThumbStrip.querySelectorAll('[data-thumb-index]');
+        thumbs.forEach((btn) => {
+          const tIdx = Number(btn.getAttribute('data-thumb-index'));
+          if (tIdx === idx) {
+            btn.className =
+              'shrink-0 w-14 h-11 sm:w-16 sm:h-12 rounded-lg overflow-hidden border-2 border-amber-400 ring-2 ring-amber-400/30 transition-all cursor-pointer';
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } else {
+            btn.className =
+              'shrink-0 w-14 h-11 sm:w-16 sm:h-12 rounded-lg overflow-hidden border border-white/15 opacity-55 hover:opacity-95 transition-all cursor-pointer';
+          }
+        });
+      }
+
+      function renderFlipbookThumbStrip() {
+        const photos = state.viewer.photos || [];
+        dom.flipbookThumbStrip.innerHTML = photos
+          .map((photo, idx) => {
+            const url = getPhotoUrl(photo);
+            const inner =
+              photo.isBrowserRenderable !== false && url
+                ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(photo.title)}" class="hi-res-image w-full h-full object-cover" />`
+                : `<div class="w-full h-full bg-zinc-800 flex items-center justify-center text-[10px] font-mono text-zinc-300">${escapeHtml(
+                    photo.formatBadge
+                  )}</div>`;
+
+            return `
+              <button
+                type="button"
+                data-thumb-index="${idx}"
+                title="Vai alla tavola ${idx + 1}: ${escapeHtml(photo.title)}"
+                class="shrink-0 w-14 h-11 sm:w-16 sm:h-12 rounded-lg overflow-hidden border border-white/15 opacity-60 hover:opacity-100 transition-all cursor-pointer"
+              >
+                ${inner}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function goToFlipbookIndex(nextIdx) {
+        if (!state.viewer.isOpen) return;
+        const total = state.viewer.photos.length;
+        if (nextIdx < 0 || nextIdx >= total) return;
+        state.viewer.index = nextIdx;
+        state.viewer.fullResZoom = false;
+        renderFlipbookPlate(true);
+      }
+
+      /* -------------------------------------------------------------------
+       * 16. COLLEGAMENTO EVENTI UI, TASTIERA E TOUCH
+       * ------------------------------------------------------------------- */
+      function bindEvents() {
+        // Pulsante Crea Foto Book
+        dom.openCreateBookBtn.addEventListener('click', () => openBookModal(null));
+
+        // Logo -> torna in cima / panoramica
+        dom.brandHomeBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Azioni sulle schede dei Foto Book
+        dom.booksGrid.addEventListener('click', async (e) => {
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            const action = actionBtn.getAttribute('data-action');
+            const bookId = actionBtn.getAttribute('data-book-id');
+            if (!bookId) return;
+
+            if (action === 'select-book') {
+              await selectBook(bookId, true);
+            } else if (action === 'flip-book') {
+              await openFlipbook(bookId, 0);
+            } else if (action === 'edit-book') {
+              const book = state.books.find((b) => b.id === bookId);
+              if (book) await openBookModal(book);
+            }
+            return;
+          }
+
+          const card = e.target.closest('.book-card');
+          if (card) {
+            const bookId = card.getAttribute('data-book-id');
+            if (bookId) await selectBook(bookId, true);
+          }
+        });
+
+        // Pulsanti spazio di lavoro del Foto Book attivo
+        dom.openViewerBtn.addEventListener('click', () => {
+          if (state.activeBookId) openFlipbook(state.activeBookId, 0);
+        });
+
+        dom.editActiveBookBtn.addEventListener('click', async () => {
+          const book = getActiveBook();
+          if (book) await openBookModal(book);
+        });
+
+        dom.deleteActiveBookBtn.addEventListener('click', () => {
+          if (state.activeBookId) requestDeleteBook(state.activeBookId);
+        });
+
+        // Drag & drop e selezione file ad alta definizione
+        dom.dropZone.addEventListener('click', () => {
+          dom.photoFileInput.click();
+        });
+
+        dom.dropZone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dom.photoFileInput.click();
+          }
+        });
+
+        dom.photoFileInput.addEventListener('change', async (e) => {
+          await handleFilesUpload(e.target.files);
+          e.target.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dom.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dom.dropZone.classList.add('dropzone-active');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dom.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dom.dropZone.classList.remove('dropzone-active');
+          });
+        });
+
+        dom.dropZone.addEventListener('drop', async (e) => {
+          const dt = e.dataTransfer;
+          if (dt && dt.files && dt.files.length > 0) {
+            await handleFilesUpload(dt.files);
+          }
+        });
+
+        // Modifica inline nome e didascalia fotografia
+        dom.photosGrid.addEventListener('change', async (e) => {
+          const input = e.target.closest('[data-field]');
+          if (!input) return;
+          const photoId = input.getAttribute('data-photo-id');
+          const field = input.getAttribute('data-field');
+          if (!photoId) return;
+
+          if (field === 'photo-title') {
+            await updatePhotoField(photoId, 'title', input.value);
+            const photo = state.photos.find((p) => p.id === photoId);
+            if (photo) input.value = photo.title;
+          } else if (field === 'photo-caption') {
+            await updatePhotoField(photoId, 'caption', input.value);
+          }
+        });
+
+        // Azioni sulle singole fotografie
+        dom.photosGrid.addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const photoId = btn.getAttribute('data-photo-id');
+
+          if (action === 'move-photo-up' && photoId) {
+            await movePhoto(photoId, 'up');
+          } else if (action === 'move-photo-down' && photoId) {
+            await movePhoto(photoId, 'down');
+          } else if (action === 'set-cover' && photoId) {
+            await setBookCover(photoId);
+          } else if (action === 'delete-photo' && photoId) {
+            requestDeletePhoto(photoId);
+          } else if (action === 'open-at-photo') {
+            const idx = Number(btn.getAttribute('data-photo-index') || 0);
+            if (state.activeBookId) await openFlipbook(state.activeBookId, idx);
+          }
+        });
+
+        // Modale Crea / Modifica Foto Book
+        dom.closeBookModalBtn.addEventListener('click', closeBookModal);
+        dom.cancelBookModalBtn.addEventListener('click', closeBookModal);
+        dom.bookModalForm.addEventListener('submit', handleBookModalSubmit);
+        dom.bookModal.addEventListener('click', (e) => {
+          if (e.target === dom.bookModal) closeBookModal();
+        });
+
+        // Modale Conferma
+        dom.confirmCancelBtn.addEventListener('click', closeConfirmModal);
+        dom.confirmAcceptBtn.addEventListener('click', async () => {
+          const fn = state.confirmCallback;
+          closeConfirmModal();
+          if (typeof fn === 'function') {
+            await fn();
+          }
+        });
+        dom.confirmModal.addEventListener('click', (e) => {
+          if (e.target === dom.confirmModal) closeConfirmModal();
+        });
+
+        // Controlli Modalità Sfogliabile
+        dom.closeFlipbookBtn.addEventListener('click', closeFlipbook);
+        dom.prevPageBtn.addEventListener('click', () => goToFlipbookIndex(state.viewer.index - 1));
+        dom.nextPageBtn.addEventListener('click', () => goToFlipbookIndex(state.viewer.index + 1));
+
+        dom.toggleZoomBtn.addEventListener('click', () => {
+          state.viewer.fullResZoom = !state.viewer.fullResZoom;
+          applyZoomState();
+        });
+
+        dom.flipbookImage.addEventListener('click', () => {
+          state.viewer.fullResZoom = !state.viewer.fullResZoom;
+          applyZoomState();
+        });
+
+        dom.toggleCaptionPanelBtn.addEventListener('click', () => {
+          state.viewer.showCaption = !state.viewer.showCaption;
+          dom.flipbookCaptionBox.classList.toggle('hidden', !state.viewer.showCaption);
+        });
+
+        dom.flipbookThumbStrip.addEventListener('click', (e) => {
+          const thumbBtn = e.target.closest('[data-thumb-index]');
+          if (!thumbBtn) return;
+          const idx = Number(thumbBtn.getAttribute('data-thumb-index'));
+          goToFlipbookIndex(idx);
+        });
+
+        // Navigazione touch (swipe orizzontale) nello sfogliatore
+        dom.flipbookStage.addEventListener(
+          'touchstart',
+          (e) => {
+            if (!e.touches || e.touches.length === 0 || state.viewer.fullResZoom) return;
+            state.viewer.touchStartX = e.touches[0].clientX;
+            state.viewer.touchStartY = e.touches[0].clientY;
+          },
+          { passive: true }
+        );
+
+        dom.flipbookStage.addEventListener(
+          'touchend',
+          (e) => {
+            if (
+              state.viewer.touchStartX === null ||
+              state.viewer.touchStartY === null ||
+              state.viewer.fullResZoom ||
+              !e.changedTouches ||
+              e.changedTouches.length === 0
+            ) {
+              return;
+            }
+            const dx = e.changedTouches[0].clientX - state.viewer.touchStartX;
+            const dy = e.changedTouches[0].clientY - state.viewer.touchStartY;
+            state.viewer.touchStartX = null;
+            state.viewer.touchStartY = null;
+
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              if (dx < 0) {
+                goToFlipbookIndex(state.viewer.index + 1);
+              } else {
+                goToFlipbookIndex(state.viewer.index - 1);
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        // Tastiera: frecce per sfogliare, Esc per chiudere modali
+        document.addEventListener('keydown', (e) => {
+          if (state.viewer.isOpen) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              goToFlipbookIndex(state.viewer.index + 1);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              goToFlipbookIndex(state.viewer.index - 1);
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              closeFlipbook();
+            }
+            return;
+          }
+
+          if (e.key === 'Escape') {
+            if (!dom.confirmModal.classList.contains('hidden')) {
+              closeConfirmModal();
+            } else if (!dom.bookModal.classList.contains('hidden')) {
+              closeBookModal();
+            }
+          }
+        });
+
+        window.addEventListener('beforeunload', () => {
+          revokeAllPhotoUrls();
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 17. INIZIALIZZAZIONE APPLICAZIONE
+       * ------------------------------------------------------------------- */
+      async function initApp() {
+        bindEvents();
+
+        try {
+          state.db = await openDatabase();
+          dom.persistenceDot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+          dom.persistenceText.textContent = 'Archivio locale attivo';
+
+          const books = await seedInitialGalleryIfEmpty();
+          state.books = books;
+
+          let savedActiveId = null;
+          try {
+            savedActiveId = localStorage.getItem(ACTIVE_BOOK_STORAGE_KEY);
+          } catch (_) {}
+
+          const initialBook =
+            (savedActiveId && state.books.find((b) => b.id === savedActiveId)) || state.books[0] || null;
+
+          await selectBook(initialBook ? initialBook.id : null, false);
+          await updateStorageEstimate();
+        } catch (err) {
+          console.error('Errore inizializzazione Foto Book:', err);
+          dom.persistenceDot.className = 'w-2 h-2 rounded-full bg-amber-600';
+          dom.persistenceText.textContent = 'Archivio non disponibile';
+          showToast(
+            'Impossibile inizializzare l’archivio locale del browser. Verifica i permessi di archiviazione.',
+            'error'
+          );
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
